@@ -8,8 +8,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/blog.css" />
   <script>
     (function () {
       try {
@@ -20,7 +21,7 @@
     })();
   </script>
 </head>
-<body data-page="post">
+<body data-page="post" class="reading">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -49,19 +50,46 @@
   </header>
 
   <main id="main">
-    <div class="page-head">
-      <div class="wrap">
-        <p style="margin:0 0 12px;"><a href="blog.html" class="muted" style="font-family: var(--font-mono); font-size: .82rem;">&larr; All posts</a></p>
-        <span class="kicker">[ Blog ]</span>
-        <h1 id="post-title">Post</h1>
-        <p class="muted" id="post-date" style="font-family: var(--font-mono); font-size: .82rem;"></p>
-        <p class="lead" id="post-lead" hidden></p>
-      </div>
-    </div>
+    <article class="wrap reading-post">
+      <p class="post-back"><a href="blog.html">&larr; All posts</a></p>
 
-    <section class="wrap reveal">
-      <article class="prose" id="post-body"></article>
-    </section>
+      <header class="post-header">
+        <h1><span class="marker" id="post-title-text">Post</span></h1>
+        <p class="post-meta"><time id="post-date"></time><span id="post-meta-extra" hidden></span></p>
+        <p class="lead" id="post-lead" hidden></p>
+      </header>
+
+      <div class="prose" id="post-body"></div>
+
+      <section class="comments" id="comments" aria-labelledby="comments-title">
+        <p class="comments-label">Reactions &amp; comments</p>
+        <h2 id="comments-title">Join the conversation</h2>
+        <p class="comments-intro">
+          Leave a reaction or a reply below. Comments are hosted on GitHub Discussions,
+          so you will need a GitHub account &mdash; there is no separate login on this site.
+        </p>
+
+        <p class="comments-status" id="comments-status" role="status" hidden>Loading reactions and comments&hellip;</p>
+
+        <!-- giscus mounts its iframe here. comments.js fills in the repo + term. -->
+        <div class="giscus" id="giscus"></div>
+
+        <!-- Static fallback. It is always rendered, so comments remain reachable
+             even with JavaScript disabled, GitHub blocked, or the widget failing. -->
+        <p class="comments-fallback">
+          Can&rsquo;t see the comments? You can still
+          <a href="https://github.com/DerekHam/portfolio/discussions" rel="noopener">open the discussion on GitHub</a>
+          or <a href="#" data-social="email">email me</a>.
+        </p>
+
+        <p class="comments-error" id="comments-error" hidden>
+          Comments aren&rsquo;t available right now. This can happen if GitHub is
+          blocked on your network, or if the widget is still being connected.
+          <button class="comments-retry" type="button" id="comments-retry">Try again</button>
+          You can always use the links above.
+        </p>
+      </section>
+    </article>
   </main>
 
   <footer class="site-footer">
@@ -77,5 +105,6 @@
 
   <script src="assets/js/main.js"></script>
   <script src="assets/js/render.js"></script>
+  <script src="assets/js/comments.js"></script>
 </body>
 </html>

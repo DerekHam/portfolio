@@ -566,6 +566,28 @@ The post then appears in the list on the Blog page and gets its own page at
 `url` and omit the `slug`. While `posts` is empty, the page shows the placeholder message.
 There's a ready example at `data/blog/welcome.json`.
 
+### Comments and reactions (giscus)
+
+Each post ends with a **giscus** widget backed by GitHub Discussions, which gives readers
+reactions (👍 ❤️ 🎉 …) and threaded replies without adding a database or backend.
+
+One-time setup on GitHub:
+
+1. Install the giscus app on this repository:
+   <https://github.com/apps/giscus/installations/new>
+2. Keep **Discussions** enabled under **Settings → General → Features**.
+3. Make sure a discussion category named **General** exists under the **Discussions** tab.
+
+The repo, category, and IDs live at the top of `assets/js/comments.js`. If you fork this
+site, replace those constants with the values generated at <https://giscus.app> for your
+own repo. Threads are mapped with `data-mapping="specific"` and the post slug, so every
+post gets its own discussion while all posts share `post.html`.
+
+The site degrades gracefully if giscus is blocked: `post.html` ships a static fallback
+linking to the repo's Discussions and to email, and `comments.js` adds a retry notice if
+the widget never loads. The widget is injected only when the reader scrolls near the end
+of a post.
+
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository.
@@ -605,16 +627,19 @@ project.html           Single project page (?id=...)
 experience.html        Internships + extracurriculars
 resume.html            Resume / CV (hidden — no nav link, noindex)
 awards-skills.html     Awards & skills
-blog.html              Blog
+blog.html              Blog index (serif reading theme)
+post.html              Single blog post (?slug=...) + giscus comments
 gallery.html           Photos & artwork (lightbox)
 contact.html           Contact links
 data/                  YOUR CONTENT (edit these)
 data/media.json        Central media manifest (IDs, thumbnails, R2 keys, Stream UIDs)
 assets/css/style.css   All styling + theme variables (light/dark)
+assets/css/blog.css    Reading theme for blog.html + post.html only
 assets/js/media-config.js  Public R2 base URL + Stream customer code
 assets/js/media.js     Reusable image/lightbox + lazy video component
 assets/js/main.js      Site behavior (theme, nav, scroll reveal, lightbox)
 assets/js/render.js    Loads data/*.json and fills the HTML
+assets/js/comments.js  Lazy giscus comments + reactions on post pages
 assets/js/export.js    Project page → PDF export (loaded by project.html)
 assets/vendor/         Third-party libraries loaded on demand (html2pdf)
 assets/thumbnails/     WebP gallery thumbnails + video posters (GitHub-hosted)
@@ -638,6 +663,10 @@ robots.txt, sitemap.xml  SEO
 
 Colors, fonts, and spacing are CSS variables at the top of `assets/css/style.css`
 (`:root` and `[data-theme="dark"]`). Change the accent colors there to re-theme the site.
+
+The Blog and post pages intentionally use a separate, quieter **reading theme** in
+`assets/css/blog.css` (serif type, a narrow measure, and the mint/blurple title marker).
+It is scoped to `body.reading`, so editing it never changes the rest of the site.
 
 ### Home hero banner
 

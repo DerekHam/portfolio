@@ -665,34 +665,76 @@
     var params = new URLSearchParams(window.location.search);
     var slug = params.get("slug") || params.get("post");
     var titleEl = $("#post-title");
+    var titleTextEl = $("#post-title-text");
     var dateEl = $("#post-date");
+    var metaExtraEl = $("#post-meta-extra");
     var leadEl = $("#post-lead");
     var bodyEl = $("#post-body");
+    var commentsEl = $("#comments");
+
+    function setTitle(html) {
+      if (titleTextEl) titleTextEl.innerHTML = html;
+      else if (titleEl) titleEl.innerHTML = html;
+    }
+
+    function announce(found) {
+      try {
+        document.dispatchEvent(new CustomEvent("post:rendered", {
+          detail: { slug: slug, found: found }
+        }));
+      } catch (e) {}
+    }
 
     function notFound() {
       document.title = "Post not found — Derek Han";
-      if (titleEl) titleEl.textContent = "Post not found";
+      setTitle("Post not found");
       if (dateEl) dateEl.textContent = "";
+      if (metaExtraEl) metaExtraEl.hidden = true;
       if (leadEl) leadEl.hidden = true;
+      if (commentsEl) commentsEl.hidden = true;
       if (bodyEl) bodyEl.innerHTML = '<p class="empty-state">That post could not be found. <a href="blog.html">Back to the blog</a>.</p>';
+      announce(false);
     }
 
     if (!slug) { notFound(); return; }
 
     return loadJSON("data/blog/" + encodeURIComponent(slug) + ".json").then(function (post) {
       var title = post.title || "Post";
+      var body = post.body;
+      var bodyHTML = Array.isArray(body) ? body.join("") : (body || "");
       document.title = (plain(title) || "Post") + " — Derek Han";
-      if (titleEl) titleEl.innerHTML = title;
+      setTitle(title);
+
       if (dateEl) {
         dateEl.textContent = post.date || "";
         dateEl.hidden = !post.date;
+        if (post.date) dateEl.setAttribute("datetime", post.date);
+        else dateEl.removeAttribute("datetime");
       }
+
+      // Small editorial touch: approximate reading time from the body text.
+      if (metaExtraEl) {
+        var words = plain(bodyHTML).trim().split(/\s+/).filter(Boolean).length;
+        if (words) {
+          metaExtraEl.textContent = (post.date ? "· " : "") + Math.max(1, Math.round(words / 200)) + " min read";
+          metaExtraEl.hidden = false;
+        } else {
+          metaExtraEl.hidden = true;
+        }
+      }
+
       if (leadEl) {
         if (post.lead) { leadEl.innerHTML = post.lead; leadEl.hidden = false; }
         else { leadEl.hidden = true; }
       }
-      var body = post.body;
-      if (bodyEl) bodyEl.innerHTML = Array.isArray(body) ? body.join("") : (body || "");
+
+      if (bodyEl) bodyEl.innerHTML = bodyHTML;
+      if (commentsEl) commentsEl.hidden = false;
+
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.setAttribute("content", plain(post.lead || post.summary || bodyHTML).slice(0, 160));
+
+      announce(true);
     }).catch(function () { notFound(); });
   }
 

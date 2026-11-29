@@ -8,8 +8,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/blog.css" />
   <script>
     (function () {
       try {
@@ -20,7 +21,7 @@
     })();
   </script>
 </head>
-<body data-page="blog">
+<body data-page="blog" class="reading">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -49,15 +50,12 @@
   </header>
 
   <main id="main">
-    <div class="page-head">
-      <div class="wrap">
-        <span class="kicker">[ Blog ]</span>
-        <h1 data-bind="heading"></h1>
-        <p class="lead" data-bind="lead"></p>
-      </div>
+    <div class="wrap reading-intro">
+      <h1><span class="marker" data-bind="heading"></span></h1>
+      <p class="lead" data-bind="lead"></p>
     </div>
 
-    <section class="wrap reveal">
+    <section class="wrap reading-list">
       <!--
         Posts come from data/blog.json (the list) + data/blog/<slug>.json (the content).
         To add one: copy data/blog/_template.json to data/blog/<slug>.json, fill it in,
@@ -65,12 +63,12 @@
       -->
       <p class="empty-state" id="blog-empty" data-bind="emptyMessage"></p>
 
-      <ul class="post-list" id="post-list" data-list="posts" hidden>
+      <ul class="reading-posts" id="post-list" data-list="posts" hidden>
         <template>
           <li>
             <time data-bind="date" data-attrs="datetime:date"></time>
-            <h3><a data-bind="title" data-attrs="href:url"></a></h3>
-            <p class="muted" data-bind="summary"></p>
+            <h2><a data-bind="title" data-attrs="href:url"></a></h2>
+            <p data-bind="summary"></p>
           </li>
         </template>
       </ul>
