@@ -36,6 +36,11 @@
   ],
   "honors": [
     {
+      "title": "Certified Onshape Associate",
+      "when": "December 2026",
+      "detail": "Passed the Onshape Associate certification exam with 95.00% (75.00% required)."
+    },
+    {
       "title": "USA Computing Olympiad",
       "when": "Grade 11",
       "detail": "Gold Division; Silver Division, Grade 10."
@@ -129,5 +134,5 @@
       ]
     }
   ],
-  "skills": "Programming: Python, C++; computer vision.<br>CAD &amp; Fabrication: Onshape, Rhino, parametric design; 3D printing, CNC router, waterjet, laser cutting, soldering, Arduino/ESP32.<br>Languages: Mandarin (native), English (fluent), German (learning).<br>Interests: aerospace, public transit, urban planning, archery, cooking, hard sci-fi, simulation games."
+  "skills": "Programming: Python, C++; computer vision.<br>CAD &amp; Fabrication: Onshape (Certified Associate), Rhino, parametric design; 3D printing, CNC router, waterjet, laser cutting, soldering, Arduino/ESP32.<br>Languages: Mandarin (native), English (fluent), German (learning).<br>Interests: aerospace, public transit, urban planning, archery, cooking, hard sci-fi, simulation games."
 }
