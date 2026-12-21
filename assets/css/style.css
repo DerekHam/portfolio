@@ -1648,8 +1648,8 @@ body.lightbox-open { overflow: hidden; }
   }
 
   .resume-page .resume-section {
-    margin: 5.5pt 0 0 !important;
-    padding: 5.5pt 0 0 !important;
+    margin: 4pt 0 0 !important;
+    padding: 4pt 0 0 !important;
     border-top: 0.7pt solid #333 !important;
     font-size: 9.5pt !important;
     line-height: 1.28 !important;
