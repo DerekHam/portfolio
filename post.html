@@ -105,8 +105,22 @@
     </div>
   </footer>
 
+  <aside class="portrait-warning" id="portrait-warning" role="status" aria-live="polite" hidden>
+    <svg class="portrait-warning-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+      <path d="M4 8a8.5 8.5 0 0 1 4.2-4.8M20 16a8.5 8.5 0 0 1-4.2 4.8"/>
+      <path d="M10 5.5h4"/>
+    </svg>
+    <p>
+      <strong>Best viewed in landscape.</strong>
+      This post may not render well on a phone in portrait mode.
+    </p>
+    <button type="button" class="portrait-warning-close" aria-label="Dismiss">&times;</button>
+  </aside>
+
   <script src="assets/js/main.js"></script>
   <script src="assets/js/render.js"></script>
   <script src="assets/js/comments.js"></script>
+  <script src="assets/js/portrait-warning.js"></script>
 </body>
 </html>
