@@ -1,0 +1,18 @@
+{
+  "title": "Fishnet stockings",
+  "date": "2026-12-24",
+  "lead": "My Calico wind tunnel wears a fishnet stocking, here's why:",
+  "body": [
+    "<p>The flow conditioning section has always been the most difficult part to design. There's a lot of conflicting requirements, such as being sturdy, low-profile, and reconfigurable at the same time. But what makes it worse is the half-assed parts that I used for a temporary fix but stayed because they turned out to be one of the most optimal solutions. See, a temporary fix is destined to be cheap, easily obtainable, and easy to handle, which just happens to be the criteria of design.</p>",
+    "<p>\"There's nothing more permanent than a temporary fix\" is a quote well said.</p>",
+    "<figure style=\"text-align:center;\">",
+    "  <a href=\"https://xkcd.com/2730/\"><img src=\"https://imgs.xkcd.com/comics/code_lifespan.png\" alt=\"xkcd 2730: Code Lifespan\" width=\"377\" height=\"307\" loading=\"lazy\" style=\"display:inline-block;\"></a>",
+    "  <figcaption><a href=\"https://xkcd.com/2730/\">xkcd 2730: Code Lifespan</a></figcaption>",
+    "</figure>",
+    "<p>Eventually, I ended up with the other parts (test section, contraction cone, diffuser, and rack) defined exactly as the CAD model, whilst the test section is, well, nothing alike what was in the CAD model. The thing worked for the primary tests, but structurally it's got the strength of a spaghetti tower held together with marshmallows. It quite literally wobbles and slides around, which then requires us nudging things back into place whenever it's moved.</p>",
+    "<p>So, I tackled it part by part. The easiest was the outer frame. I just 3D printed some brackets (with mounting holes for future flow, then, I drilled holes on the sides of the two mesh frames. Which then allowed me to put self-tapping screws into the wood. Yes, this damages the wood, but after primary inspections, the damages are minuscule. Again, \"Hey it works\". After that, I took some measurements and remodeled the entire thing, so the supporting stilts</p>",
+    "<h2>Why is it titled fishnet stockings again?</h2>",
+    "<p>The best part was fixing the most problematic honeycomb structure. The entire honeycomb is made out of 30-something layers of plastic insulation tiles with hexagonal flutes running through them (Thank you Mr. Peter Chen for the idea). Naturally, they wanted to slide away, but since there is no more space for me to extend into the sides, I also cannot just make a clamping structure to clamp both ends. So, now I have to make something that prevents the tiles from sliding out, but also allows air to slip through seamlessly.</p>",
+    "<p>This left me in a difficult situation, and knowing the power of talking to others, I asked Mr. Nelson (who is, now thinking back, obviously in the middle of something. sorry for that.) to talk with me. During the discussion, he joked: \"I could take my fishnet stockings back home to cover it\".</p>"
+  ]
+}

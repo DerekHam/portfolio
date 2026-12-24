@@ -5,6 +5,12 @@
   "emptyMessage": "No posts yet. Check back soon.",
   "posts": [
     {
+      "date": "2026-12-24",
+      "title": "Fishnet stockings",
+      "summary": "My Calico wind tunnel wears a fishnet stocking, here's why.",
+      "slug": "fishnet-stockings"
+    },
+    {
       "date": "2026-10-10",
       "title": "Building this website",
       "summary": "How this site is built, and a changelog I keep up to date as I work on it.",
