@@ -1,5 +1,5 @@
 {
-  "_comment": "Blog index. Each post is an object: { date, title, summary, slug }. The slug must match a file at data/blog/<slug>.json. To link off-site instead, give the entry a 'url' and no slug.",
+  "_comment": "Blog index. Each post is an object: { date, title, summary, slug }. The slug must match a file at data/blog/<slug>.json. To link off-site instead, give the entry a 'url' and no slug. Add \"style\": \"tsuki\" at the top level to give the index page the serif reading theme; omit it for the default site style. (Each post chooses its own style in its own JSON file.)",
   "heading": "Blog / Notes",
   "lead": "Occasional write-ups about projects, tools, and things I am learning.",
   "emptyMessage": "No posts yet. Check back soon.",

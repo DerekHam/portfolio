@@ -660,6 +660,21 @@
     buildHighlights(p);
   }
 
+  /* ---------- Opt-in page styles ----------
+     Add "style": "tsuki" to a post's JSON (or to data/blog.json for the index)
+     to switch that page to the serif reading theme in assets/css/blog.css.
+     Anything else — including no "style" field — keeps the default site style. */
+  function usesReadingStyle(obj) {
+    var s = String((obj && obj.style) || "").trim().toLowerCase();
+    return s === "tsuki" || s === "reading";
+  }
+
+  function applyPageStyle(obj) {
+    var reading = usesReadingStyle(obj);
+    document.body.classList.toggle("reading", reading);
+    return reading;
+  }
+
   /* ---------- Blog post page ---------- */
   function renderPostPage() {
     var params = new URLSearchParams(window.location.search);
@@ -686,6 +701,7 @@
     }
 
     function notFound() {
+      applyPageStyle(null);
       document.title = "Post not found — Derek Han";
       setTitle("Post not found");
       if (dateEl) dateEl.textContent = "";
@@ -699,6 +715,7 @@
     if (!slug) { notFound(); return; }
 
     return loadJSON("data/blog/" + encodeURIComponent(slug) + ".json").then(function (post) {
+      var reading = applyPageStyle(post);
       var title = post.title || "Post";
       var body = post.body;
       var bodyHTML = Array.isArray(body) ? body.join("") : (body || "");
@@ -712,13 +729,15 @@
         else dateEl.removeAttribute("datetime");
       }
 
-      // Small editorial touch: approximate reading time from the body text.
+      // Reading time is a small editorial touch for the reading theme only;
+      // the default style keeps the original date-only meta line.
       if (metaExtraEl) {
         var words = plain(bodyHTML).trim().split(/\s+/).filter(Boolean).length;
-        if (words) {
+        if (reading && words) {
           metaExtraEl.textContent = (post.date ? "· " : "") + Math.max(1, Math.round(words / 200)) + " min read";
           metaExtraEl.hidden = false;
         } else {
+          metaExtraEl.textContent = "";
           metaExtraEl.hidden = true;
         }
       }
@@ -785,6 +804,9 @@
 
       return loadJSON("data/" + page + ".json").then(function (data) {
         data.site = site;
+
+        // Blog index: optional "style" opt-in (e.g. "tsuki"), default otherwise.
+        if (page === "blog") applyPageStyle(data);
 
         // Blog index: derive each post's link from its slug.
         if (page === "blog" && Array.isArray(data.posts)) {

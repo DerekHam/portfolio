@@ -21,7 +21,7 @@
     })();
   </script>
 </head>
-<body data-page="blog" class="reading">
+<body data-page="blog">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -50,12 +50,15 @@
   </header>
 
   <main id="main">
-    <div class="wrap reading-intro">
-      <h1><span class="marker" data-bind="heading"></span></h1>
-      <p class="lead" data-bind="lead"></p>
+    <div class="page-head">
+      <div class="wrap">
+        <span class="kicker">[ Blog ]</span>
+        <h1><span class="marker" data-bind="heading"></span></h1>
+        <p class="lead" data-bind="lead"></p>
+      </div>
     </div>
 
-    <section class="wrap reading-list">
+    <section class="wrap reveal blog-list">
       <!--
         Posts come from data/blog.json (the list) + data/blog/<slug>.json (the content).
         To add one: copy data/blog/_template.json to data/blog/<slug>.json, fill it in,
@@ -63,12 +66,12 @@
       -->
       <p class="empty-state" id="blog-empty" data-bind="emptyMessage"></p>
 
-      <ul class="reading-posts" id="post-list" data-list="posts" hidden>
+      <ul class="post-list" id="post-list" data-list="posts" hidden>
         <template>
           <li>
             <time data-bind="date" data-attrs="datetime:date"></time>
-            <h2><a data-bind="title" data-attrs="href:url"></a></h2>
-            <p data-bind="summary"></p>
+            <h3><a data-bind="title" data-attrs="href:url"></a></h3>
+            <p class="muted" data-bind="summary"></p>
           </li>
         </template>
       </ul>

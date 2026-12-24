@@ -634,6 +634,70 @@ section { padding-block: 64px; }
 .post-list h3 { margin: 0 0 4px; }
 .post-list time { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
 
+.post-back { margin: 0 0 12px; }
+.post-back a { font-family: var(--font-mono); font-size: 0.82rem; }
+.post-date { font-family: var(--font-mono); font-size: 0.82rem; }
+
+/* ---------- Blog comments (giscus) ---------- */
+.comments {
+  max-width: 72ch;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.comments-label {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.comments h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.comments-intro { margin: 0 0 20px; max-width: 62ch; color: var(--muted); font-size: 0.95rem; }
+.comments-status {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.comments-status.is-error { color: var(--accent-2); }
+.giscus { min-height: 140px; }
+.giscus iframe { width: 100%; }
+/* If giscus reports an error, hide its iframe and let the site fallback show. */
+.giscus.is-error { min-height: 0; }
+.giscus.is-error iframe { display: none; }
+.comments-fallback {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.comments-fallback a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.comments-fallback a:hover { color: var(--accent); }
+.comments-error {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.comments-retry {
+  margin-left: 6px;
+  padding: 4px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.comments-retry:hover { border-color: var(--accent); color: var(--accent); }
+
 /* ---------- Page header ---------- */
 .page-head {
   border-bottom: 1px solid var(--line);

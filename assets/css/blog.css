@@ -1,8 +1,14 @@
 /* ==========================================================================
-   Reading theme — the Blog index and post pages
+   Opt-in reading theme ("tsuki") for blog pages
    --------------------------------------------------------------------------
-   A calmer, serif reading room layered on top of the technical site.
-   Scoped to `body.reading`, so every other page is untouched.
+   The Blog index and every post default to the site's original engineering
+   style. To switch a page to this calmer, serif reading room, add:
+
+       "style": "tsuki"
+
+   to that post's JSON in data/blog/<slug>.json, or to data/blog.json for the
+   index itself. render.js then adds `body.reading`, and only the rules below
+   (all scoped to body.reading) take effect.
 
    Aesthetic notes (inspired by tsuki.blog):
    - warm-neutral paper background, near-black ink
@@ -171,55 +177,58 @@ body.reading .nav-toggle:hover {
   border: 0;
 }
 
-/* ---------- Blog index ---------- */
-.reading-intro {
+/* ---------- Page header (shared by index + post) ---------- */
+body.reading .page-head {
   padding: 64px 0 40px;
+  border-bottom: 0;
+  background-image: none;
 }
 
-.reading-kicker {
-  margin: 0 0 18px;
-  font-family: var(--read-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--read-faint);
+body[data-page="post"].reading .page-head {
+  padding: 52px 0 0;
 }
 
-.reading-intro h1 {
+body.reading .page-head .kicker {
+  display: none;
+}
+
+body.reading .page-head h1 {
   margin: 0 0 20px;
-  font-size: clamp(2.15rem, 6vw, 3.15rem);
+  font-size: clamp(2.1rem, 5.5vw, 3rem);
   font-weight: 900;
-  line-height: 1.14;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: var(--read-ink);
 }
 
-.reading-intro .lead {
+body[data-page="blog"].reading .page-head h1 {
+  font-size: clamp(2.15rem, 6vw, 3.15rem);
+}
+
+body.reading .page-head .lead {
   margin: 0;
-  max-width: 56ch;
+  max-width: 58ch;
   font-size: 1.08rem;
   line-height: 1.72;
   color: var(--read-muted);
 }
 
-.reading-list {
+/* ---------- Blog index list ---------- */
+body.reading .blog-list {
   padding-top: 0;
   padding-bottom: 88px;
 }
 
-.reading-posts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+body.reading .post-list {
   border-top: 1px solid var(--read-line);
 }
 
-.reading-posts > li {
+body.reading .post-list > li {
   padding: 30px 0 34px;
   border-bottom: 1px solid var(--read-line);
 }
 
-.reading-posts time {
+body.reading .post-list time {
   display: block;
   margin-bottom: 10px;
   font-family: var(--read-mono);
@@ -228,7 +237,7 @@ body.reading .nav-toggle:hover {
   color: var(--read-faint);
 }
 
-.reading-posts h2 {
+body.reading .post-list h3 {
   margin: 0 0 8px;
   font-size: clamp(1.32rem, 3vw, 1.55rem);
   font-weight: 700;
@@ -236,7 +245,7 @@ body.reading .nav-toggle:hover {
   letter-spacing: -0.015em;
 }
 
-.reading-posts h2 a {
+body.reading .post-list h3 a {
   color: var(--read-ink);
   text-decoration: none;
   background-image: linear-gradient(var(--read-hl), var(--read-hl));
@@ -246,12 +255,12 @@ body.reading .nav-toggle:hover {
   transition: background-size 220ms ease;
 }
 
-.reading-posts h2 a:hover {
+body.reading .post-list h3 a:hover {
   text-decoration: none;
   background-size: 100% 38%;
 }
 
-.reading-posts p {
+body.reading .post-list p {
   margin: 0;
   max-width: 58ch;
   font-size: 0.98rem;
@@ -272,37 +281,27 @@ body.reading .empty-state {
 }
 
 /* ---------- Post page ---------- */
-.reading-post {
-  padding: 52px 0 96px;
-}
-
-.post-back {
+body.reading .post-back {
   margin: 0 0 30px;
   font-family: var(--read-mono);
   font-size: 0.76rem;
   letter-spacing: 0.04em;
 }
 
-.post-back a {
+body.reading .post-back a,
+body.reading .post-back .muted {
   color: var(--read-muted);
+  font-family: var(--read-mono);
+  font-size: 0.76rem;
 }
 
-.post-back a:hover {
+body.reading .post-back a:hover {
   color: var(--read-ink);
   text-decoration-color: var(--read-hl);
   text-decoration-thickness: 2px;
 }
 
-.post-header h1 {
-  margin: 0 0 20px;
-  font-size: clamp(2.1rem, 5.5vw, 3rem);
-  font-weight: 900;
-  line-height: 1.18;
-  letter-spacing: -0.028em;
-  color: var(--read-ink);
-}
-
-.post-meta {
+body.reading .post-date {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -314,18 +313,15 @@ body.reading .empty-state {
   color: var(--read-faint);
 }
 
-.post-header .lead {
-  margin: 0 0 8px;
-  font-size: 1.14rem;
-  line-height: 1.75;
-  color: var(--read-muted);
-  max-width: 58ch;
+body.reading .post-body-wrap {
+  padding-top: 40px;
+  padding-bottom: 96px;
 }
 
 /* Long-form prose */
 body.reading .prose {
   max-width: none;
-  margin-top: 40px;
+  margin-top: 0;
   font-size: 1.05rem;
   line-height: 1.85;
   color: var(--read-body);
@@ -494,14 +490,15 @@ body.reading .prose th {
 }
 
 /* ---------- Comments (giscus) ---------- */
-.comments {
+body.reading .comments {
+  max-width: none;
   margin-top: 76px;
   padding-top: 40px;
   padding-bottom: 0;
   border-top: 1px solid var(--read-line);
 }
 
-.comments-label {
+body.reading .comments-label {
   margin: 0 0 10px;
   font-family: var(--read-mono);
   font-size: 0.7rem;
@@ -510,7 +507,7 @@ body.reading .prose th {
   color: var(--read-faint);
 }
 
-.comments h2 {
+body.reading .comments h2 {
   margin: 0 0 10px;
   font-size: clamp(1.4rem, 3vw, 1.7rem);
   font-weight: 900;
@@ -518,7 +515,7 @@ body.reading .prose th {
   color: var(--read-ink);
 }
 
-.comments-intro {
+body.reading .comments-intro {
   margin: 0 0 24px;
   max-width: 58ch;
   font-size: 0.98rem;
@@ -526,7 +523,7 @@ body.reading .prose th {
   color: var(--read-muted);
 }
 
-.comments-status {
+body.reading .comments-status {
   margin: 0 0 14px;
   font-family: var(--read-mono);
   font-size: 0.76rem;
@@ -534,34 +531,31 @@ body.reading .prose th {
   color: var(--read-faint);
 }
 
-.comments-status.is-error {
+body.reading .comments-status.is-error {
   color: #b03d06;
 }
 
-[data-theme="dark"] .comments-status.is-error {
+[data-theme="dark"] body.reading .comments-status.is-error {
   color: #ff9b6b;
 }
 
-.giscus {
+body.reading .giscus {
   min-height: 140px;
 }
 
-.giscus iframe {
+body.reading .giscus iframe {
   width: 100%;
 }
 
-/* When giscus reports an error (GitHub blocked, app not connected yet),
-   hide its iframe and let the site's own fallback take over. */
-.giscus.is-error {
+body.reading .giscus.is-error {
   min-height: 0;
 }
 
-.giscus.is-error iframe {
+body.reading .giscus.is-error iframe {
   display: none;
 }
 
-/* Static fallback: always present, works without JavaScript. */
-.comments-fallback {
+body.reading .comments-fallback {
   margin: 22px 0 0;
   padding-top: 16px;
   border-top: 1px dashed var(--read-line);
@@ -570,19 +564,20 @@ body.reading .prose th {
   color: var(--read-muted);
 }
 
-.comments-fallback a {
+body.reading .comments-fallback a {
   color: var(--read-ink);
   text-decoration: underline;
   text-decoration-color: var(--read-line-strong);
   text-underline-offset: 3px;
 }
 
-.comments-fallback a:hover {
+body.reading .comments-fallback a:hover {
+  color: var(--read-ink);
   text-decoration-color: var(--read-hl);
   text-decoration-thickness: 2px;
 }
 
-.comments-error {
+body.reading .comments-error {
   margin: 18px 0 0;
   padding: 14px 16px;
   border: 1px solid var(--read-line);
@@ -593,7 +588,7 @@ body.reading .prose th {
   color: var(--read-muted);
 }
 
-.comments-retry {
+body.reading .comments-retry {
   margin-left: 6px;
   padding: 4px 11px;
   border: 1px solid var(--read-line-strong);
@@ -605,8 +600,9 @@ body.reading .prose th {
   cursor: pointer;
 }
 
-.comments-retry:hover {
+body.reading .comments-retry:hover {
   border-color: var(--read-ink);
+  color: var(--read-ink);
 }
 
 /* ---------- Footer ---------- */
@@ -669,16 +665,25 @@ body.reading .reveal {
     padding-inline: 20px;
   }
 
-  .reading-intro {
+  body.reading .page-head {
     padding: 44px 0 32px;
   }
 
-  .reading-post {
-    padding: 38px 0 72px;
+  body[data-page="post"].reading .page-head {
+    padding-top: 38px;
+    padding-bottom: 0;
+  }
+
+  body.reading .blog-list {
+    padding-bottom: 72px;
+  }
+
+  body.reading .post-body-wrap {
+    padding-top: 32px;
+    padding-bottom: 72px;
   }
 
   body.reading .prose {
-    margin-top: 32px;
     font-size: 1rem;
   }
 
@@ -686,7 +691,7 @@ body.reading .reveal {
     margin: 2.4em 0;
   }
 
-  .comments {
+  body.reading .comments {
     margin-top: 56px;
     padding-top: 32px;
   }

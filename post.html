@@ -21,7 +21,7 @@
     })();
   </script>
 </head>
-<body data-page="post" class="reading">
+<body data-page="post">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -50,16 +50,18 @@
   </header>
 
   <main id="main">
-    <article class="wrap reading-post">
-      <p class="post-back"><a href="blog.html">&larr; All posts</a></p>
-
-      <header class="post-header">
-        <h1><span class="marker" id="post-title-text">Post</span></h1>
-        <p class="post-meta"><time id="post-date"></time><span id="post-meta-extra" hidden></span></p>
+    <div class="page-head">
+      <div class="wrap">
+        <p class="post-back"><a href="blog.html" class="muted">&larr; All posts</a></p>
+        <span class="kicker">[ Blog ]</span>
+        <h1 id="post-title"><span class="marker" id="post-title-text">Post</span></h1>
+        <p class="muted post-date"><time id="post-date"></time><span id="post-meta-extra" hidden></span></p>
         <p class="lead" id="post-lead" hidden></p>
-      </header>
+      </div>
+    </div>
 
-      <div class="prose" id="post-body"></div>
+    <section class="wrap reveal post-body-wrap">
+      <article class="prose" id="post-body"></article>
 
       <section class="comments" id="comments" aria-labelledby="comments-title">
         <p class="comments-label">Reactions &amp; comments</p>
@@ -89,7 +91,7 @@
           You can always use the links above.
         </p>
       </section>
-    </article>
+    </section>
   </main>
 
   <footer class="site-footer">

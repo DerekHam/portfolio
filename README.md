@@ -566,6 +566,22 @@ The post then appears in the list on the Blog page and gets its own page at
 `url` and omit the `slug`. While `posts` is empty, the page shows the placeholder message.
 There's a ready example at `data/blog/welcome.json`.
 
+### Per-post styles (original vs. tsuki reading theme)
+
+Every blog page — the index and each post — uses the site's **original engineering
+style** by default. To switch a single post to the quieter serif **tsuki reading theme**
+(narrow column, mint/blurple title marker, reading-time line), add this field to that
+post's JSON (`data/blog/<slug>.json`):
+
+```json
+"style": "tsuki"
+```
+
+Add the same field at the top level of `data/blog.json` to apply the reading theme to the
+Blog index as well. Leave it out for the original style. The theme lives in
+`assets/css/blog.css`, scoped to `body.reading`; `render.js` adds that class only when the
+`style` field asks for it. Comments and reactions work in both styles.
+
 ### Comments and reactions (giscus)
 
 Each post ends with a **giscus** widget backed by GitHub Discussions, which gives readers
@@ -627,14 +643,14 @@ project.html           Single project page (?id=...)
 experience.html        Internships + extracurriculars
 resume.html            Resume / CV (hidden — no nav link, noindex)
 awards-skills.html     Awards & skills
-blog.html              Blog index (serif reading theme)
+blog.html              Blog index (original style by default)
 post.html              Single blog post (?slug=...) + giscus comments
 gallery.html           Photos & artwork (lightbox)
 contact.html           Contact links
 data/                  YOUR CONTENT (edit these)
 data/media.json        Central media manifest (IDs, thumbnails, R2 keys, Stream UIDs)
 assets/css/style.css   All styling + theme variables (light/dark)
-assets/css/blog.css    Reading theme for blog.html + post.html only
+assets/css/blog.css    Opt-in tsuki reading theme ("style": "tsuki")
 assets/js/media-config.js  Public R2 base URL + Stream customer code
 assets/js/media.js     Reusable image/lightbox + lazy video component
 assets/js/main.js      Site behavior (theme, nav, scroll reveal, lightbox)
@@ -664,9 +680,11 @@ robots.txt, sitemap.xml  SEO
 Colors, fonts, and spacing are CSS variables at the top of `assets/css/style.css`
 (`:root` and `[data-theme="dark"]`). Change the accent colors there to re-theme the site.
 
-The Blog and post pages intentionally use a separate, quieter **reading theme** in
-`assets/css/blog.css` (serif type, a narrow measure, and the mint/blurple title marker).
-It is scoped to `body.reading`, so editing it never changes the rest of the site.
+The Blog and post pages default to the original site style. Adding `"style": "tsuki"` to a
+post's JSON (or to `data/blog.json` for the index) enables the separate, quieter **reading
+theme** in `assets/css/blog.css` (serif type, a narrow measure, and the mint/blurple title
+marker). It is scoped to `body.reading`, so it never affects untagged posts or the rest of
+the site.
 
 ### Home hero banner
 
